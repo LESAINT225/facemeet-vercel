@@ -1,0 +1,13 @@
+# Blueprint Render : service facial sans état (pas de disque nécessaire).
+services:
+  - type: web
+    name: facemeet-face-service
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard          # ≥ 2 Go de RAM requis pour charger le modèle (vérifiez le tarif actuel)
+    healthCheckPath: /healthz
+    envVars:
+      - key: FACE_SERVICE_KEY
+        generateValue: true  # copiez cette valeur dans la variable FACE_SERVICE_KEY de Vercel
+      - key: ALLOWED_HOSTS
+        sync: false          # ex: abcdefghijkl.supabase.co  (hôte de votre projet Supabase)
